@@ -1,0 +1,17 @@
+{
+  "name": "Mirah AI",
+  "short_name": "Mirah AI",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "file_00000000d87082308bb44bffccd9e84a.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
