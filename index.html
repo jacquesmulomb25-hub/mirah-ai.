@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>Mirah AI.</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101014;
+  color: #fff;
+  min-height: 100vh;
+}
+
+header {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid #292930;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #9b7aff;
+}
+
+.menu {
+  font-size: 25px;
+  cursor: pointer;
+  background: none;
+  color: white;
+  border: none;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 18px 120px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 65px 0 40px;
+}
+
+.orb {
+  width: 85px;
+  height: 85px;
+  margin: auto auto 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,
+    #c5a8ff, #7854db 45%, #25204d 80%);
+  box-shadow: 0 0 45px #7955d966;
+}
+
+h1 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #9999a8;
+  font-size: 14px;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.message {
+  padding: 14px 17px;
+  border-radius: 17px;
+  max-width: 85%;
+  line-height: 1.5;
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+
+.user {
+  background: #6546bd;
+  align-self: flex-end;
+}
+
+.bot {
+  background: #202027;
+  align-self: flex-start;
+}
+
+.composer {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 820px;
+  background: #202027;
+  border: 1px solid #393942;
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+textarea {
+  flex: 1;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 12px 8px;
+  font-size: 15px;
+  min-width: 0;
+  font-family: inherit;
+}
+
+textarea::placeholder {
+  color: #92929e;
+}
+
+.action {
+  width: 43px;
+  height: 43px;
+  border: none;
+  border-radius: 12px;
+  background: #30303a;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.send {
+  background: #7955db;
+}
+
+button:active {
+  opacity: .7;
+}
+
+@media (min-width: 600px) {
+  main {
+    padding-top: 45px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Mirah AI<span>.</span></div>
+  <button class="menu" aria-label="Menu">☰</button>
+</header>
+
+<main>
+  <section class="welcome" id="welcome">
+    <div class="orb"></div>
+    <h1>Bonjour, bienvenue.</h1>
+    <p class="subtitle">
+      Je suis Mirah AI. Comment puis-je vous aider ?
+    </p>
+  </section>
+
+  <section class="chat" id="chat"></section>
+</main>
+
+<div class="composer">
+  <button class="action" id="voice" title="Lecture vocale">🎙</button>
+  <textarea id="prompt"
+    rows="1"
+    placeholder="Écrivez votre message à Mirah..."></textarea>
+  <button class="action send" id="send">➤</button>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const promptInput = document.getElementById("prompt");
+const welcome = document.getElementById("welcome");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  chat.appendChild(message);
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function sendMessage() {
+  const text = promptInput.value.trim();
+
+  if (!text) return;
+
+  welcome.style.display = "none";
+  addMessage(text, "user");
+  promptInput.value = "";
+
+  setTimeout(() => {
+    addMessage(
+      "Bonjour ! Je suis Mirah AI. Mon interface est prête. Mon intelligence artificielle sera connectée prochainement.",
+      "bot"
+    );
+  }, 600);
+}
+
+document.getElementById("send").addEventListener("click", sendMessage);
+
+promptInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+document.getElementById("voice").addEventListener("click", () => {
+  if (!("speechSynthesis" in window)) {
+    alert("La lecture vocale n'est pas disponible sur ce navigateur.");
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(
+    "Bonjour, je suis Mirah AI."
+  );
+  utterance.lang = "fr-FR";
+  speechSynthesis.speak(utterance);
+});
+</script>
+
+</body>
+</html>
